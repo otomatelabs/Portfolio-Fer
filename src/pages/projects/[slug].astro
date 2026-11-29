@@ -2,6 +2,7 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import CaseStudyV2 from '../../components/CaseStudyV2.astro';
 import { getProjects, parseAttrs, type Project } from '../../lib/projects';
+import { LEGACY_TITLES } from '../../lib/titles';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -10,7 +11,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props as { project: Project };
 const { data } = project;
-const title = data.format === 'legacy' ? data.pageTitle : `${data.title.en} · Otomate Labs`;
+const names = data.format === 'legacy' ? LEGACY_TITLES[data.slug] : data.title;
+const title = names ? { es: `${names.es} · Otomate Labs`, en: `${names.en} · Otomate Labs` } : data.format === 'legacy' ? data.pageTitle : '';
 const description = data.format === 'legacy' ? data.subtitle : data.subtitle.en;
 ---
 <ProjectLayout title={title} description={description}>

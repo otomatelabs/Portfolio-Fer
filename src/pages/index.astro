@@ -14,6 +14,7 @@ const present = (Object.keys(CATEGORIES) as Category[]).filter(
 );
 const tone = (i: number) => `--v:var(--c${(i % 4) + 1})`;
 const title = 'Otomate Labs · Automation, AI and data for operations';
+const titleEs = 'Otomate Labs · Automatización, IA y datos para operaciones';
 const description =
   'Otomate Labs builds automations, AI assistants and dashboards for operations teams. Process automation, AI & BI, and hosted infrastructure, with a person approving what matters.';
 ---
@@ -22,7 +23,7 @@ const description =
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
+<title data-en={title} data-es={titleEs}>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href="https://otomatelabs.com/">
 <link rel="icon" type="image/png" href="/Logo.png">
@@ -60,7 +61,7 @@ const description =
       </div>
       <p class="trust"><T t={HERO.trust} /> <b>CASTROL (BP)</b> · <b>HUAWEI CLOUD</b></p>
     </div>
-    <aside class="dm" aria-label="Measured results">
+    <aside class="dm" aria-label="Measured results" data-aria-en="Measured results" data-aria-es="Resultados medidos">
       <p class="kick"><T t={HERO.panelTitle} /></p>
       {HERO.panel.map((r) => <div><span><T t={r.label} /></span><span class="o"><T t={r.value} /></span></div>)}
       <a class="btn" style="justify-content:center;margin-top:.4rem" href="#casos"><T t={HERO.panelCta} /></a>
@@ -76,7 +77,7 @@ const description =
       <div class="flow" id="flow" data-results={JSON.stringify(FLOW.results)}>
         <ul class="fl-tools">
           {FLOW.tools.map((t, k) => (
-            <li style={`--k:${k}`}><T t={t} /><span class="fl-wire"><em class="fl-ev" style={`--k:${k}`}>{FLOW.wires[k]}</em></span></li>
+            <li style={`--k:${k}`}><T t={t} /><span class="fl-wire"><em class="fl-ev" style={`--k:${k}`}><T t={FLOW.wires[k]} /></em></span></li>
           ))}
         </ul>
         <div class="fl-in" data-theme="dark">
@@ -131,7 +132,7 @@ const description =
     <h2 style="margin:.6rem 0 0"><T t={RESULTS.title} /></h2>
     <div class="bento">
       {RESULTS.items.map((r, i) => (
-        <div class={`b${i + 1}`}><span class="big">{r.big}</span><h3><T t={r.t} /></h3><p><T t={r.d} /></p></div>
+        <div class={`b${i + 1}`}><span class="big">{typeof r.big === 'string' ? r.big : <T t={r.big} />}</span><h3><T t={r.t} /></h3><p><T t={r.d} /></p></div>
       ))}
     </div>
   </div>
@@ -181,7 +182,7 @@ const description =
       <p class="lead" style="margin-top:.4rem"><T t={WORK.allLead} /></p>
     </div>
     <div id="grid-work">
-      <div class="filters" role="group" aria-label="Categories">
+      <div class="filters" role="group" aria-label="Categories" data-aria-en="Categories" data-aria-es="Categorías">
         <button type="button" aria-pressed="true" data-k="all"><T t={WORK.all} /></button>
         {present.map((c) => <button type="button" aria-pressed="false" data-k={c}><T t={CATEGORIES[c]} /></button>)}
       </div>

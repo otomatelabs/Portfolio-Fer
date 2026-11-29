@@ -62,12 +62,20 @@ const ui: Record<string, L> = {
   duration: { es: 'Duración', en: 'Duration' },
   role: { es: 'Rol', en: 'Role' },
   metric: { es: 'Métrica clave', en: 'Key metric' },
-  stack: { es: 'Stack', en: 'Stack' },
+  stack: { es: 'Tecnologías', en: 'Stack' },
   disclaimer: {
     es: 'Demo con datos sintéticos. No es asesoría aduanal ni legal.',
     en: 'Demo with synthetic data. Not customs or legal advice.',
   },
 };
+// Tags and components are plain strings in the case data; the ones with everyday words get a Spanish version here.
+const termsEs: Record<string, string> = {
+  'Import MX': 'Importación MX',
+  Compliance: 'Cumplimiento',
+  'Human-in-the-loop': 'Humano en el ciclo',
+};
+const termsEn: Record<string, string> = { 'lxml y pdfplumber': 'lxml and pdfplumber' };
+const term = (s: string): L => ({ es: termsEs[s] ?? s, en: termsEn[s] ?? s });
 const sourceType: Record<string, L> = {
   oficial: { es: 'oficial', en: 'official' },
   despacho: { es: 'despacho', en: 'law firm' },
@@ -88,7 +96,7 @@ const statement = data.problem.statement;
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 <T t={ui.back} />
             </a>
-            <div class="project-tags">{data.tags.map((tag: string) => <span class="project-tag">{tag}</span>)}</div>
+            <div class="project-tags">{data.tags.map((tag: string) => <span class="project-tag"><T t={term(tag)} /></span>)}</div>
             <h1 class="project-title"><T t={data.title} /></h1>
             <p class="project-subtitle"><T t={data.subtitle} /></p>
             {data.score && (
@@ -189,7 +197,7 @@ const statement = data.problem.statement;
                         {data.gallery.map((m: any, i: number) => (
                             <figure class="project-image">
                                 <button type="button" class="case-zoom" data-index={i} data-src={m.src}>
-                                    <img src={m.src} alt={m.alt.en} loading="lazy" />
+                                    <img src={m.src} alt={m.alt.en} data-alt-en={m.alt.en} data-alt-es={m.alt.es} loading="lazy" />
                                     <span class="case-zoom-hint" aria-hidden="true">⤢</span>
                                     <span class="sr-only"><T t={ui.zoom} /></span>
                                 </button>
@@ -200,7 +208,7 @@ const statement = data.problem.statement;
                 )}
 
                 <h3 class="case-subhead"><T t={ui.components} /></h3>
-                <div class="case-stack">{data.solution.components.map((c: string) => <span class="project-tag">{c}</span>)}</div>
+                <div class="case-stack">{data.solution.components.map((c: string) => <span class="project-tag"><T t={term(c)} /></span>)}</div>
                 <h3 class="case-subhead"><T t={ui.safeguards} /></h3>
                 <ul>{data.solution.safeguards.map((x: L) => <li><T t={x} /></li>)}</ul>
                 <h3 class="case-subhead"><T t={ui.testData} /></h3>
@@ -293,7 +301,7 @@ const statement = data.problem.statement;
     </main>
 
     {data.gallery.length > 0 && (
-        <dialog id="case-lightbox" class="case-lightbox" aria-label="Image viewer">
+        <dialog id="case-lightbox" class="case-lightbox" aria-label="Image viewer" data-aria-en="Image viewer" data-aria-es="Visor de imágenes">
             <div class="case-lightbox-bar">
                 <p class="case-lightbox-caption" id="case-lightbox-caption"></p>
                 <div class="case-lightbox-actions">
