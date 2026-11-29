@@ -15,8 +15,8 @@
   }, { threshold: 0.1 });
   $$('.rv').forEach(function (e) { io.observe(e); });
 
-  // ── Nav: scroll-spy + mobile menu
-  var links = $$('#menu a'), menu = $('#menu'), burger = $('#burger'), secs = $$('[data-spy]');
+  // ── Nav: scroll-spy (the mobile menu lives in nav.js)
+  var links = $$('#menu a'), secs = $$('[data-spy]');
   var spyTick = false;
   function spy() {
     spyTick = false;
@@ -28,10 +28,6 @@
   addEventListener('scroll', function () { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
   addEventListener('resize', spy);
   spy();
-  function closeMenu() { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
-  burger.addEventListener('click', function () { burger.setAttribute('aria-expanded', String(menu.classList.toggle('open'))); });
-  links.forEach(function (a) { a.addEventListener('click', closeMenu); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   // ── Rotating word (own line, fixed height, so nothing around it moves)
   var rot = $('#rot');
