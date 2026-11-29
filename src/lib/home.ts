@@ -145,7 +145,7 @@ export const FLOW = {
   title: l('De tus herramientas al', 'From your tools to the'),
   accent: l('resultado aprobado', 'approved result'),
   tools: [l('Correo', 'Email'), l('Hojas de cálculo', 'Spreadsheets'), l('SAP / ERP', 'SAP / ERP'), l('WhatsApp', 'WhatsApp'), l('Formularios', 'Forms')],
-  wires: ['msg', 'xlsx', 'data', 'chat', 'form'],
+  wires: [l('msj', 'msg'), l('xlsx', 'xlsx'), l('datos', 'data'), l('chat', 'chat'), l('forms', 'form')],
   core: l('Reglas + IA', 'Rules + AI'),
   labels: { core: l('Núcleo', 'Core'), services: l('Servicios', 'Services'), human: l('Humano', 'Human'), results: l('Resultados', 'Results') },
   services: [l('Procesos e integraciones', 'Process & integration'), l('Agentes de IA', 'AI agents'), l('Datos y BI', 'Data & BI')],
@@ -363,10 +363,10 @@ export const CAPS = {
   accent: l('probado en producción', 'proven in production'),
   groups: [
     { t: L_('skills.auto.title'), items: chips(['n8n (avanzado)', 'Diseño de flujos', 'Integración por API', 'Webhooks', 'ETL', 'Generación de documentos', 'Flujos de aprobación', 'Manejo de errores'], ['n8n (Advanced)', 'Workflow design', 'API integration', 'Webhooks', 'ETL pipelines', 'Document generation', 'Approval flows', 'Error handling']) },
-    { t: L_('skills.ai.title'), items: chips(['OpenRouter', 'LLM locales (Ollama)', 'Prompt engineering', 'Agentes de IA', 'Human-in-the-loop', 'Text-to-SQL', 'Clasificación de mensajes', 'Optimización de costos'], ['OpenRouter', 'Local LLMs (Ollama)', 'Prompt engineering', 'AI agents', 'Human-in-the-loop', 'Text-to-SQL', 'Message classification', 'Cost optimization']) },
+    { t: L_('skills.ai.title'), items: chips(['OpenRouter', 'LLM locales (Ollama)', 'Ingeniería de prompts', 'Agentes de IA', 'Humano en el ciclo', 'Text-to-SQL', 'Clasificación de mensajes', 'Optimización de costos'], ['OpenRouter', 'Local LLMs (Ollama)', 'Prompt engineering', 'AI agents', 'Human-in-the-loop', 'Text-to-SQL', 'Message classification', 'Cost optimization']) },
     { t: L_('skills.data.title'), items: chips(['Power BI', 'Power Query (M)', 'SQL (MySQL, PostgreSQL)', 'Python (pandas)', 'Integración SAP', 'Modelado de datos', 'Pronósticos', 'Diseño de tableros'], ['Power BI', 'Power Query (M)', 'SQL (MySQL, PostgreSQL)', 'Python (pandas)', 'SAP ERP integration', 'Data modeling', 'Forecasting', 'Dashboard design']) },
     { t: L_('skills.infra.title'), items: chips(['Proxmox VE', 'Docker / LXC', 'Cloudflare Tunnels', 'Zero Trust (ZTNA)', 'Nginx Proxy Manager', 'Administración Linux', 'Respaldo y recuperación', 'Monitoreo 24/7'], ['Proxmox VE', 'Docker / LXC', 'Cloudflare Tunnels', 'Zero Trust (ZTNA)', 'Nginx Proxy Manager', 'Linux administration', 'Backup & recovery', '24/7 monitoring']) },
-    { t: L_('skills.cloud.title'), items: chips(['Google Cloud Platform', 'Huawei Cloud', 'Serverless (FunctionGraph)', 'REST APIs', 'Node.js / TypeScript', 'Python', 'Git / GitHub', 'CI/CD básico'], ['Google Cloud Platform', 'Huawei Cloud', 'Serverless (FunctionGraph)', 'REST APIs', 'Node.js / TypeScript', 'Python', 'Git / GitHub', 'CI/CD basics']) },
+    { t: L_('skills.cloud.title'), items: chips(['Google Cloud Platform', 'Huawei Cloud', 'Serverless (FunctionGraph)', 'APIs REST', 'Node.js / TypeScript', 'Python', 'Git / GitHub', 'CI/CD básico'], ['Google Cloud Platform', 'Huawei Cloud', 'Serverless (FunctionGraph)', 'REST APIs', 'Node.js / TypeScript', 'Python', 'Git / GitHub', 'CI/CD basics']) },
     { t: L_('skills.soft.title'), items: [L_('skill.bilingual'), L_('skill.us'), L_('skill.consulting'), L_('skill.incident'), L_('skill.training'), L_('skill.documentation'), L_('skill.client'), L_('skill.agile')] },
   ],
 };

@@ -152,6 +152,29 @@ const i18n = {
         'attendance.role': 'Automation & Full-Stack Engineer',
         'attendance.metricNum': '17 interns',
         'attendance.metricLabel': 'Audited automatically, 5 islands',
+        'tag.automation': 'Automation',
+        'tag.ai': 'AI',
+        'tag.dashboard': 'Dashboard',
+        'tag.security': 'Security',
+        'tag.infra': 'Infrastructure',
+        'tag.networking': 'Networking',
+        'tag.inventory': 'Inventory',
+        'tag.nocode': 'No-Code',
+        'tag.documents': 'Documents',
+        'tag.property': 'Property Management',
+        'tag.socialservice': 'Social Service',
+        'tag.dataanalysis': 'Data Analysis',
+        'tag.dataeng': 'Data Engineering',
+        'tag.education': 'Education',
+        'tag.webdev': 'Web Dev',
+        'tag.softeng': 'Software Engineering',
+        'tag.socialimpact': 'Social Impact',
+        'tag.cloud': 'Cloud',
+        'castrol.tech.pbi': 'Power BI & Power Query (M Language)',
+        'cloudai.tech.node': 'Node.js & Python',
+        'cloudai.tech.rest': 'REST APIs',
+        'homelab.tech.nginx': 'Nginx Proxy Manager & Let\'s Encrypt',
+        'rentalai.tech.hooks': 'Webhooks & REST APIs',
         'castrol.x1': 'Power BI dashboard automating SAP ERP reporting: from days to minutes',
         'castrol.x2': 'SAP ERP (data extraction)',
         'castrol.x3': 'Relational data modeling',
@@ -670,6 +693,29 @@ const i18n = {
         'attendance.role': 'Ingeniero de Automatización y Full-Stack',
         'attendance.metricNum': '17 becarios',
         'attendance.metricLabel': 'Auditados automáticamente, 5 islas',
+        'tag.automation': 'Automatización',
+        'tag.ai': 'IA',
+        'tag.dashboard': 'Tablero',
+        'tag.security': 'Seguridad',
+        'tag.infra': 'Infraestructura',
+        'tag.networking': 'Redes',
+        'tag.inventory': 'Inventario',
+        'tag.nocode': 'Sin código',
+        'tag.documents': 'Documentos',
+        'tag.property': 'Gestión de propiedades',
+        'tag.socialservice': 'Servicio social',
+        'tag.dataanalysis': 'Análisis de datos',
+        'tag.dataeng': 'Ingeniería de datos',
+        'tag.education': 'Educación',
+        'tag.webdev': 'Desarrollo web',
+        'tag.softeng': 'Ingeniería de software',
+        'tag.socialimpact': 'Impacto social',
+        'tag.cloud': 'Nube',
+        'castrol.tech.pbi': 'Power BI y Power Query (lenguaje M)',
+        'cloudai.tech.node': 'Node.js y Python',
+        'cloudai.tech.rest': 'APIs REST',
+        'homelab.tech.nginx': 'Nginx Proxy Manager y Let\'s Encrypt',
+        'rentalai.tech.hooks': 'Webhooks y APIs REST',
         'castrol.x1': 'Dashboard de Power BI que automatiza los reportes de SAP ERP: de días a minutos',
         'castrol.x2': 'SAP ERP (Extracción de datos)',
         'castrol.x3': 'Modelado de datos relacionales',
@@ -1061,6 +1107,13 @@ function applyTranslations(lang) {
             }
         }
     });
+
+    // Attributes and the tab title are not text nodes, so each element carries both versions.
+    for (const [attr, name] of [['alt', 'alt'], ['aria-label', 'aria']]) {
+        document.querySelectorAll(`[data-${name}-${lang}]`).forEach(el => el.setAttribute(attr, el.getAttribute(`data-${name}-${lang}`)));
+    }
+    const title = document.querySelector('title[data-en]');
+    if (title) document.title = title.getAttribute(`data-${lang}`);
 
     document.documentElement.lang = lang;
     currentLang = lang;
