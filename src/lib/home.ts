@@ -242,7 +242,7 @@ export const RESULTS = {
   title: l('Prueba, no promesas', 'Proof, not promises'),
   items: [
     { big: '80 %', t: l('menos tiempo de reporte', 'less reporting time'), d: l('ETL contra SAP y tableros comerciales. Experiencia previa en Castrol (BP).', 'ETL against SAP and commercial dashboards. Prior experience at Castrol (BP).') },
-    { big: '3 días', t: l('a un prototipo funcional', 'to a working prototype'), d: l('Asistente Text-to-SQL con Zero Trust y acceso de solo lectura. Experiencia previa en Huawei Cloud.', 'Text-to-SQL assistant with Zero Trust and read-only access. Prior experience at Huawei Cloud.') },
+    { big: l('3 días', '3 days'), t: l('a un prototipo funcional', 'to a working prototype'), d: l('Asistente Text-to-SQL con Zero Trust y acceso de solo lectura. Experiencia previa en Huawei Cloud.', 'Text-to-SQL assistant with Zero Trust and read-only access. Prior experience at Huawei Cloud.') },
     { big: '35 %', t: l('menos costo en la nube', 'lower cloud cost'), d: l('Optimización de infraestructura y consumo.', 'Infrastructure and consumption optimization.') },
     { big: '70 %', t: l('menos triage manual', 'less manual triage'), d: l('Agente de IA para mensajes de rentas de corta estancia, con humano en el ciclo.', 'AI agent for short-term rental messages, with a human in the loop.') },
     { big: '10–20 h', t: l('por semana', 'per week'), d: l('Administración ahorrada con un CRM a medida para una ONG.', 'Admin time saved with a custom CRM for an NGO.') },
