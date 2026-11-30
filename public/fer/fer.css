@@ -1,0 +1,9 @@
+/* Only what the home stylesheet does not cover: the experience timeline. */
+.fx-job { border-top: 1px solid var(--ot-border); padding: 1.6rem 0; }
+.fx-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+.fx-head h3 { font-size: 1.15rem; }
+.fx-head > span { font-size: .75rem; color: var(--ot-text-tertiary); text-transform: uppercase; }
+.fx-co { color: var(--ot-brand-coral); font-size: .9rem; margin: .2rem 0 .6rem; }
+.fx-job ul { padding-left: 1.1rem; color: var(--ot-text-secondary); }
+.fx-job li { margin: .35rem 0; }
+.cta-end .btn { margin: .3rem; }

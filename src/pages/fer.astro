@@ -1,0 +1,204 @@
+---
+// Personal page for job applications: same design system and animations as the home, without the services pitch.
+import T from '../components/T.astro';
+import { getProjects, sortForGrid, projectUrl } from '../lib/projects';
+import { CATEGORIES, ICONS, EXTRA_CASES, FLOW, CAPS, HERO, WORK, type Category } from '../lib/home';
+import { FER_HERO, FER_NAV, FER_LINKS, EXPERIENCE, EDUCATION } from '../lib/fer';
+
+const listed = sortForGrid(await getProjects());
+const featured = listed.filter((p) => p.data.featured).slice(0, 3);
+const ordered = [...featured, ...listed.filter((p) => !featured.includes(p))];
+const present = (Object.keys(CATEGORIES) as Category[]).filter(
+  (c) => ordered.some((p) => p.data.category === c) || EXTRA_CASES.some((e) => e.category === c),
+);
+const tone = (i: number) => `--v:var(--c${(i % 4) + 1})`;
+const title = 'Fernando Pérez González · Integration & DataOps Engineer';
+const titleEs = 'Fernando Pérez González · Ingeniero de integración y DataOps';
+// US citizenship stays out of the skill chips; work authorization is already stated in the header.
+const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !== 'US Citizen') }));
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en={title} data-es={titleEs}>{title}</title>
+<meta name="description" content="Projects, experience and CV of Fernando Pérez González: automation, integrations, data and AI.">
+<link rel="canonical" href="https://otomatelabs.com/fer/">
+<link rel="icon" type="image/png" href="/Logo.png">
+<link rel="stylesheet" href="/ds/fonts.css">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/fer/fer.css">
+<script is:inline>
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = q === 'es' || q === 'en' ? q : localStorage.getItem('lang') || 'en';
+    document.documentElement.lang = l;
+  } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1!important;translate:none!important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#casos" data-i18n="a11y.skip">Skip to content</a>
+<nav class="ol-nav" id="olnav" data-theme="dark" aria-label="Main">
+  <div class="ol-wrap ol-nav-in">
+    <a class="ol-logo" href="#top"><span>{FER_HERO.name}</span></a>
+    <ul class="ol-menu" id="menu">
+      {FER_NAV.map((n) => <li><a href={`#${n.k}`} data-k={n.k}><T t={n.t} /></a></li>)}
+    </ul>
+    <div class="ol-tools">
+      <button class="ol-chip-btn lang-toggle" type="button" aria-label="Language / Idioma" data-i18n="nav.lang">ES</button>
+      <a class="ol-btn ol-pri ol-cta-nav" href={FER_LINKS.cv} download>CV</a>
+      <button class="ol-burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" data-theme="dark">
+  <div class="wrap g2">
+    <div>
+      <p class="kick"><T t={FER_HERO.kicker} /></p>
+      <h1 style="margin-top:1rem">
+        <T t={FER_HERO.pre} /><br><span class="rot" id="rot" data-words={JSON.stringify(FER_HERO.words)}><span class="rot-word"><T t={FER_HERO.words[0]} /></span></span>
+      </h1>
+      <p class="lead"><T t={FER_HERO.lead} /></p>
+      <div class="cta">
+        <a class="btn pri" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>
+        <a class="btn" href="#casos"><T t={FER_HERO.work} /></a>
+      </div>
+      <p class="trust"><T t={FER_HERO.trust} /> <b>CASTROL (BP)</b> · <b>HUAWEI CLOUD</b></p>
+    </div>
+    <aside class="dm" aria-label="Measured results">
+      <p class="kick"><T t={HERO.panelTitle} /></p>
+      {HERO.panel.map((r) => <div><span><T t={r.label} /></span><span class="o"><T t={r.value} /></span></div>)}
+    </aside>
+  </div>
+</header>
+
+<section data-theme="light" class="bn">
+  <div class="wrap">
+    <p class="kick"><T t={{ es: 'Cómo construyo', en: 'How I build' }} /></p>
+    <h2 style="margin:.6rem 0 0;max-width:20ch"><T t={FLOW.title} /> <em class="s"><T t={FLOW.accent} /></em></h2>
+    <div class="flowbox">
+      <div class="flow" id="flow" data-results={JSON.stringify(FLOW.results)}>
+        <ul class="fl-tools">
+          {FLOW.tools.map((t, k) => (
+            <li style={`--k:${k}`}><T t={t} /><span class="fl-wire"><em class="fl-ev" style={`--k:${k}`}><T t={FLOW.wires[k]} /></em></span></li>
+          ))}
+        </ul>
+        <div class="fl-in" data-theme="dark">
+          <span class="fl-brand">PIPELINE</span>
+          <div class="fl-stage"><div class="lb"><T t={FLOW.labels.core} /></div><div class="fl-core"><T t={FLOW.core} /><small>n8n · Python · LLM</small></div></div>
+          <div class="fl-stage"><div class="lb"><T t={FLOW.labels.services} /></div><ul class="fl-agents">{FLOW.services.map((s) => <li><T t={s} /></li>)}</ul></div>
+          <div class="fl-stage"><div class="lb"><T t={FLOW.labels.human} /></div><span class="fl-ok" id="ok"><T t={FLOW.ok} /></span></div>
+          <div class="fl-stage"><div class="lb"><T t={FLOW.labels.results} /></div><div class="fl-stack" id="stack" aria-live="off"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="casos" data-spy="casos" data-theme="dark">
+  <div class="wrap">
+    <p class="kick"><T t={WORK.kicker} /></p>
+    <h2 style="margin:.6rem 0 .8rem"><T t={{ es: 'Proyectos', en: 'Projects' }} /></h2>
+    <p class="lead"><T t={WORK.allLead} /></p>
+    <div id="grid-work">
+      <div class="filters" role="group" aria-label="Categories">
+        <button type="button" aria-pressed="true" data-k="all"><T t={WORK.all} /></button>
+        {present.map((c) => <button type="button" aria-pressed="false" data-k={c}><T t={CATEGORIES[c]} /></button>)}
+      </div>
+      <div class="grid">
+        {ordered.map((p, i) => {
+          const d = p.data;
+          return (
+            <a class="wc rv" href={projectUrl(d.slug)} data-c={d.category}>
+              <div class="v" style={tone(i)}>
+                <span class="chip"><T t={CATEGORIES[d.category]} /></span>
+                <div class="ic" set:html={d.card!.icon} />
+              </div>
+              <div class="b">
+                {d.format === 'legacy' ? (
+                  <>
+                    <h3 data-i18n={d.card!.title?.key}>{d.card!.title?.text}</h3>
+                    <p data-i18n={d.card!.desc?.key}>{d.card!.desc?.text}</p>
+                    <span class="m" data-i18n={d.card!.metric?.key}>{d.card!.metric?.text}</span>
+                  </>
+                ) : (
+                  <>
+                    <h3><T t={d.title} /></h3>
+                    <p><T t={d.card.desc} /></p>
+                    <span class="m"><T t={d.card.metric} /></span>
+                  </>
+                )}
+              </div>
+            </a>
+          );
+        })}
+        {EXTRA_CASES.map((e, i) => {
+          const Tag = 'href' in e ? 'a' : 'div';
+          return (
+          <Tag class={`wc rv${'href' in e ? '' : ' plain'}`} data-c={e.category} href={'href' in e ? e.href : undefined}>
+            <div class="v" style={tone(i + ordered.length)}>
+              <span class="chip"><T t={CATEGORIES[e.category]} /></span>
+              <div class="ic"><svg viewBox="0 0 24 24" set:html={ICONS[e.icon]} /></div>
+            </div>
+            <div class="b">
+              <h3><T t={e.title} /></h3>
+              <p><T t={e.desc} /></p>
+              <span class="m"><T t={e.metric} /></span>
+              <span class="tech">{e.tech}</span>
+            </div>
+          </Tag>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" data-spy="experiencia" data-theme="light" class="bn">
+  <div class="wrap" style="max-width:900px">
+    <p class="kick"><T t={{ es: 'Trayectoria', en: 'Background' }} /></p>
+    <h2 style="margin:.6rem 0 1.6rem"><T t={{ es: 'Experiencia', en: 'Experience' }} /></h2>
+    {EXPERIENCE.map((x) => (
+      <article class="fx-job rv">
+        <div class="fx-head"><h3><T t={x.role} /></h3><span class="mono"><T t={x.period} /></span></div>
+        <p class="fx-co"><T t={x.company} /></p>
+        <ul>{x.bullets.map((b) => <li><T t={b} /></li>)}</ul>
+      </article>
+    ))}
+    <article class="fx-job rv">
+      <div class="fx-head"><h3><T t={EDUCATION.degree} /></h3><span class="mono"><T t={EDUCATION.date} /></span></div>
+      <p class="fx-co">{EDUCATION.school}</p>
+    </article>
+  </div>
+</section>
+
+<section id="capacidades" data-spy="capacidades" data-theme="dark">
+  <div class="wrap">
+    <p class="kick"><T t={CAPS.kicker} /></p>
+    <h2 style="margin:.6rem 0 0"><T t={{ es: 'Habilidades', en: 'Skills' }} /></h2>
+    <div class="caps">
+      {caps.map((g) => <div class="card rv"><h3><T t={g.t} /></h3>{g.items.map((x) => <span class="chip"><T t={x} /></span>)}</div>)}
+    </div>
+  </div>
+</section>
+
+<section id="contacto" data-spy="contacto" class="cta-end" data-theme="dark">
+  <div class="wrap">
+    <h2><T t={{ es: '¿Hablamos de', en: "Let's talk about" }} /> <em class="s"><T t={{ es: 'tu vacante?', en: 'your role' }} /></em></h2>
+    <a class="btn pri" href={FER_LINKS.mail}><T t={{ es: 'Escribirme', en: 'Email me' }} /></a>
+    <a class="btn" href={FER_LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href={FER_LINKS.github} target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>
+  </div>
+</section>
+
+<script is:inline src="/nav.js"></script>
+<script is:inline src="/i18n.js"></script>
+<script is:inline src="/home.js"></script>
+</body>
+</html>
