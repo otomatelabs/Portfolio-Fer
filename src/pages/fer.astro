@@ -50,7 +50,7 @@ const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !
     </ul>
     <div class="ol-tools">
       <button class="ol-chip-btn lang-toggle" type="button" aria-label="Language / Idioma" data-i18n="nav.lang">ES</button>
-      <a class="ol-btn ol-pri ol-cta-nav" href={FER_LINKS.cv} download>CV</a>
+      {FER_LINKS.cv && <a class="ol-btn ol-pri ol-cta-nav" href={FER_LINKS.cv} download>CV</a>}
       <button class="ol-burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -65,7 +65,7 @@ const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !
       </h1>
       <p class="lead"><T t={FER_HERO.lead} /></p>
       <div class="cta">
-        <a class="btn pri" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>
+        {FER_LINKS.cv && <a class="btn pri" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>}
         <a class="btn" href="#casos"><T t={FER_HERO.work} /></a>
       </div>
       <p class="trust"><T t={FER_HERO.trust} /> <b>CASTROL (BP)</b> · <b>HUAWEI CLOUD</b></p>
@@ -193,7 +193,7 @@ const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !
     <a class="btn pri" href={FER_LINKS.mail}><T t={{ es: 'Escribirme', en: 'Email me' }} /></a>
     <a class="btn" href={FER_LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href={FER_LINKS.github} target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>
+    {FER_LINKS.cv && <a class="btn" href={FER_LINKS.cv} download><T t={FER_HERO.cv} /></a>}
   </div>
 </section>
 
