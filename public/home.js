@@ -80,6 +80,36 @@
     });
   });
 
+  // ── Project gallery: arrows and position; back to the start whenever the filter changes
+  var gal = $('#grid-work .grid');
+  if (gal) {
+    var bar = document.createElement('div');
+    bar.className = 'gal-nav';
+    bar.innerHTML = '<span aria-live="polite"></span><button type="button">←</button><button type="button">→</button>';
+    gal.after(bar);
+    var count = bar.firstChild, prev = bar.children[1], next = bar.children[2];
+    var upd = function () {
+      var shown = cards.filter(function (c) { return !c.hidden; }), box = gal.getBoundingClientRect();
+      var seen = shown.map(function (c, i) { var r = c.getBoundingClientRect(); return r.left >= box.left - 2 && r.right <= box.right + 2 ? i + 1 : 0; }).filter(Boolean);
+      var a = Math.min.apply(null, seen), z = Math.max.apply(null, seen);
+      count.textContent = seen.length ? (a === z ? a : a + '–' + z) + ' / ' + shown.length : shown.length;
+      prev.disabled = gal.scrollLeft <= 2;
+      next.disabled = gal.scrollLeft >= gal.scrollWidth - gal.clientWidth - 2;
+      prev.setAttribute('aria-label', lang() === 'es' ? 'Proyectos anteriores' : 'Previous projects');
+      next.setAttribute('aria-label', lang() === 'es' ? 'Más proyectos' : 'More projects');
+    };
+    var move = function (dir) { gal.scrollBy({ left: dir * gal.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    gal.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+    $$('#grid-work .filters button, [data-filter]').forEach(function (b) {
+      b.addEventListener('click', function () { gal.scrollLeft = 0; requestAnimationFrame(upd); });
+    });
+    addEventListener('resize', upd);
+    onLang.push(upd);
+    upd();
+  }
+
   // ── Flow diagram: one clock (a class that restarts every animation), results rotate in the chosen language
   var flow = $('#flow'), stack = $('#stack');
   if (flow && stack) {
