@@ -89,6 +89,216 @@ export const EXTRA_CASES = [
       "en": "5+ h/week per professor"
     },
     "tech": "JavaScript · Node.js · SQL"
+  },
+  {
+    "slug": "cvp",
+    "category": "ai",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "LaTeX"
+    ],
+    "icon": "doc",
+    "title": {
+      "es": "Personalizador de CV y pipeline de empleo",
+      "en": "CV Personalizer & Job Pipeline"
+    },
+    "desc": {
+      "es": "Aplicación web que adapta CVs compatibles con ATS en inglés o español a partir de un perfil estructurado, con un pipeline que descubre, filtra, califica y prepara postulaciones y les da seguimiento.",
+      "en": "Web app that tailors ATS-friendly CVs in English or Spanish from a structured profile, plus a pipeline that discovers, filters, scores and prepares job applications and tracks them."
+    },
+    "metric": {
+      "es": "Descubre, califica, adapta",
+      "en": "Discover, score, tailor"
+    },
+    "tech": "Python · FastAPI · LaTeX"
+  },
+  {
+    "slug": "flotilla",
+    "category": "data",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite"
+    ],
+    "icon": "spark",
+    "title": {
+      "es": "Analítica para arrendadora de vehículos con asistente de IA (demo)",
+      "en": "Fleet Leasing Analytics with AI Assistant (demo)"
+    },
+    "desc": {
+      "es": "Rentabilidad por unidad, cartera vencida y cotizador, con asistente en español y servidor MCP. El modelo no hace cuentas y su SQL corre en solo lectura. Datos ficticios.",
+      "en": "Per-unit profitability, overdue receivables and a lease quoter, with a Spanish-language assistant and an MCP server. The model never does the math and its SQL runs read-only. Fictional data."
+    },
+    "metric": {
+      "es": "104 pruebas automáticas",
+      "en": "104 automated tests"
+    },
+    "tech": "Python · FastAPI · SQLite",
+    "href": "https://github.com/Rimuru022/flotilla"
+  },
+  {
+    "slug": "doorflex",
+    "category": "custom",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite"
+    ],
+    "icon": "doc",
+    "title": {
+      "es": "Inventario en campo y conciliación de pagos",
+      "en": "Field Inventory & Payment Reconciliation"
+    },
+    "desc": {
+      "es": "Fue para un cliente, una empresa de reparación de puertas de garaje en Arizona: inventario por camión desde facturas por correo, PWA sin conexión para técnicos, conciliación diaria y lectura con IA de fotos de reportes de pago con confirmación humana.",
+      "en": "Built for a client, a garage door repair company in Arizona: per-truck inventory from emailed invoices, an offline PWA for technicians, daily job reconciliation and AI reading of payment report photos with human confirmation."
+    },
+    "metric": {
+      "es": "Más de 200 pruebas",
+      "en": "200+ automated tests"
+    },
+    "tech": "Python · FastAPI · SQLite",
+    "href": "https://github.com/Rimuru022/doorflex-inventory"
+  },
+  {
+    "slug": "facturas",
+    "category": "compliance",
+    "tags": [
+      "Python",
+      "Docker",
+      "satcfdi"
+    ],
+    "icon": "doc",
+    "title": {
+      "es": "Asistente de facturación CFDI 4.0",
+      "en": "Mexican E-Invoicing Assistant (CFDI 4.0)"
+    },
+    "desc": {
+      "es": "Prepara, valida y archiva facturas CFDI 4.0 para un emisor en RESICO, con reglas fiscales versionadas. El portal del SAT timbra y el sellado siempre lo hace el usuario.",
+      "en": "Prepares, validates and archives CFDI 4.0 invoices for a RESICO taxpayer, with versioned tax rules. The SAT portal does the stamping and the user always does the signing."
+    },
+    "metric": {
+      "es": "El usuario siempre sella",
+      "en": "Human always signs"
+    },
+    "tech": "Python · Docker · satcfdi"
+  },
+  {
+    "slug": "softphone",
+    "category": "custom",
+    "tags": [
+      "WebRTC",
+      "Node.js",
+      "Telnyx"
+    ],
+    "icon": "spark",
+    "title": {
+      "es": "Softphone web con Telnyx (PWA)",
+      "en": "Web Softphone on Telnyx (PWA)"
+    },
+    "desc": {
+      "es": "App instalable para llamadas y SMS desde números de negocio, con contactos, historial y notificaciones push. Subtítulos traducidos en vivo en una rama de desarrollo.",
+      "en": "Installable app for calls and SMS from business numbers with contacts, history and push notifications. Live call translation subtitles in a development branch."
+    },
+    "metric": {
+      "es": "Llamadas y SMS desde el navegador",
+      "en": "Calls and SMS from the browser"
+    },
+    "tech": "WebRTC · Node.js · Telnyx"
+  },
+  {
+    "slug": "vault",
+    "category": "ai",
+    "tags": [
+      "TypeScript",
+      "MCP",
+      "Docker"
+    ],
+    "icon": "cloud",
+    "title": {
+      "es": "Bóveda de contexto de clientes vía MCP",
+      "en": "Client Context Vault over MCP"
+    },
+    "desc": {
+      "es": "Servidor MCP para que agentes de IA compatibles consulten el contexto de clientes con permisos acotados por cliente, con respaldos automáticos.",
+      "en": "MCP server that lets any compatible AI agent search client context with permissions scoped per client, with automated backups."
+    },
+    "metric": {
+      "es": "Permisos por cliente",
+      "en": "Per-client permissions"
+    },
+    "tech": "TypeScript · MCP · Docker"
+  },
+  {
+    "slug": "linkedin",
+    "category": "automation",
+    "tags": [
+      "Python",
+      "PostgreSQL",
+      "LLMs"
+    ],
+    "icon": "spark",
+    "title": {
+      "es": "Pipeline de contenido con aprobación humana",
+      "en": "Content Pipeline with Human Approval Gates"
+    },
+    "desc": {
+      "es": "Orquestador modular en Python que investiga un problema operativo, prepara un caso demo y un post de LinkedIn, y se detiene en puertas de aprobación antes de publicar.",
+      "en": "Modular Python orchestrator that researches an operations problem, drafts a demo case and a LinkedIn post, and stops at approval gates before publishing."
+    },
+    "metric": {
+      "es": "Nada se publica sin aprobación",
+      "en": "Nothing publishes unapproved"
+    },
+    "tech": "Python · PostgreSQL · LLMs"
+  },
+  {
+    "slug": "transcriber",
+    "category": "ai",
+    "tags": [
+      "Python",
+      "Whisper",
+      "Docker"
+    ],
+    "icon": "doc",
+    "title": {
+      "es": "Transcripción de llamadas y clases",
+      "en": "Call & Lecture Transcription Service"
+    },
+    "desc": {
+      "es": "Transcribe llamadas grabadas y clases con Whisper, aplica glosarios por cliente y convierte las clases en notas de estudio estructuradas.",
+      "en": "Transcribes recorded calls and university classes with Whisper, applies per-client glossaries and turns lectures into structured study notes."
+    },
+    "metric": {
+      "es": "De audio a notas",
+      "en": "Audio to structured notes"
+    },
+    "tech": "Python · Whisper · Docker"
+  },
+  {
+    "slug": "ronaldo",
+    "category": "ai",
+    "tags": [
+      "Python",
+      "ROS2",
+      "LLMs"
+    ],
+    "icon": "spark",
+    "title": {
+      "es": "Asistente de voz para campus con robot (en equipo)",
+      "en": "Campus Voice Assistant with Robot Dog (team project)"
+    },
+    "desc": {
+      "es": "Proyecto en equipo: asistente de voz para orientación en el campus con palabra de activación local, voz en streaming, LLM con herramientas e integración con el robot Unitree Go2 vía ROS2.",
+      "en": "Team project: voice assistant for campus navigation with offline wake word, streaming speech, LLM tool calling and Unitree Go2 robot integration over ROS2."
+    },
+    "metric": {
+      "es": "De la voz al robot",
+      "en": "Voice to robot movement"
+    },
+    "tech": "Python · ROS2 · LLMs",
+    "href": "https://github.com/Rimuru022/Agentic-Unitree-Control"
   }
 ] as const;
 
