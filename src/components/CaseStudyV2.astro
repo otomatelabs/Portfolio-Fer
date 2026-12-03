@@ -88,11 +88,13 @@ const minutes = (steps: { minutes: number }[]) => steps.reduce((sum, s) => sum +
 const fmtMin = (m: number) => (m === 0 ? '<1' : String(m));
 const src = (n: number) => data.sources[n - 1];
 const statement = data.problem.statement;
+// A case listed only on the personal page goes back there, not to the company home.
+const back = data.pages.includes('home') ? '/#work' : '/fer/#casos';
 ---
     <header class="project-hero">
         <div class="project-hero-bg"></div>
         <div class="project-hero-content" data-animate="fade-up" data-duration="900">
-            <a href="/#work" class="project-back">
+            <a href={back} class="project-back">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 <T t={ui.back} />
             </a>
@@ -118,7 +120,7 @@ const statement = data.problem.statement;
             <div class="project-main">
                 {data.video && (
                     <figure class="project-image case-video">
-                        <video src={data.video.src} poster={data.video.poster} controls muted playsinline preload="none"></video>
+                        <video src={data.video.src} poster={data.video.poster} controls playsinline preload="none"></video>
                     </figure>
                 )}
 
@@ -130,8 +132,8 @@ const statement = data.problem.statement;
                     <dt><T t={ui.consequence} /></dt><dd><T t={statement.consequence} /></dd>
                 </dl>
 
-                <h3 class="case-subhead"><T t={ui.evidence} /></h3>
-                <ol class="case-evidence">
+                {data.evidence.length > 0 && <h3 class="case-subhead"><T t={ui.evidence} /></h3>}
+                {data.evidence.length > 0 && <ol class="case-evidence">
                     {data.evidence.map((e: any) => (
                         <li>
                             <p><T t={e.claim} /></p>
@@ -142,7 +144,7 @@ const statement = data.problem.statement;
                             </span>
                         </li>
                     ))}
-                </ol>
+                </ol>}
 
                 <h2><T t={ui.today} /></h2>
                 <div class="case-process">
@@ -232,14 +234,20 @@ const statement = data.problem.statement;
                 </div>
                 {data.metricsNote && <p class="case-note"><T t={data.metricsNote} /></p>}
 
-                <h2><T t={ui.existing} /></h2>
-                <ul class="case-existing">
-                    {data.existing.items.map((x: any) => (
-                        <li><a href={x.url} target="_blank" rel="noopener">{x.name}</a> <T t={x.what} /></li>
-                    ))}
-                </ul>
-                <h3 class="case-subhead"><T t={ui.differentiator} /></h3>
-                <p><T t={data.existing.differentiator} /></p>
+                {data.existing && (
+                    <>
+                        <h2><T t={ui.existing} /></h2>
+                        {data.existing.items.length > 0 && (
+                            <ul class="case-existing">
+                                {data.existing.items.map((x: any) => (
+                                    <li><a href={x.url} target="_blank" rel="noopener">{x.name}</a> <T t={x.what} /></li>
+                                ))}
+                            </ul>
+                        )}
+                        <h3 class="case-subhead"><T t={ui.differentiator} /></h3>
+                        <p><T t={data.existing.differentiator} /></p>
+                    </>
+                )}
 
                 {data.risks.length > 0 && (
                     <>
@@ -255,19 +263,23 @@ const statement = data.problem.statement;
                     </>
                 )}
 
-                <h2><T t={ui.sources} /></h2>
-                <ol class="case-sources">
-                    {data.sources.map((s: any, i: number) => (
-                        <li id={`fuente-${i + 1}`}>
-                            <a href={s.url} target="_blank" rel="noopener">{s.title}</a>
-                            <span class="case-evidence-meta">
-                                <T t={sourceType[s.type]} /> · {s.date ?? ''}{s.date === null && <T t={ui.noDate} />}
-                            </span>
-                        </li>
-                    ))}
-                </ol>
+                {data.sources.length > 0 && (
+                    <>
+                        <h2><T t={ui.sources} /></h2>
+                        <ol class="case-sources">
+                            {data.sources.map((s: any, i: number) => (
+                                <li id={`fuente-${i + 1}`}>
+                                    <a href={s.url} target="_blank" rel="noopener">{s.title}</a>
+                                    <span class="case-evidence-meta">
+                                        <T t={sourceType[s.type]} /> · {s.date ?? ''}{s.date === null && <T t={ui.noDate} />}
+                                    </span>
+                                </li>
+                            ))}
+                        </ol>
+                    </>
+                )}
 
-                <p class="case-disclaimer"><T t={ui.disclaimer} /></p>
+                <p class="case-disclaimer"><T t={data.disclaimer ?? ui.disclaimer} /></p>
             </div>
 
             <aside class="project-sidebar">

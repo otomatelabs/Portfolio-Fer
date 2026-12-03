@@ -1,17 +1,20 @@
 ---
 // Personal page for job applications: same design system and animations as the home, without the services pitch.
 import T from '../components/T.astro';
-import { getProjects, sortForGrid, projectUrl } from '../lib/projects';
+import { getProjects, sortForGrid, categoriesOf, projectUrl } from '../lib/projects';
 import { CATEGORIES, ICONS, EXTRA_CASES, FLOW, CAPS, HERO, WORK, type Category } from '../lib/home';
-import { FER_HERO, FER_NAV, FER_LINKS, EXPERIENCE, EDUCATION } from '../lib/fer';
+import { FER_HERO, FER_NAV, FER_LINKS, FER_LAB, EXPERIENCE, EDUCATION } from '../lib/fer';
 
-const listed = sortForGrid(await getProjects());
+const listed = sortForGrid(await getProjects(), 'fer');
 const featured = listed.filter((p) => p.data.featured).slice(0, 3);
 const ordered = [...featured, ...listed.filter((p) => !featured.includes(p))];
 const present = (Object.keys(CATEGORIES) as Category[]).filter(
-  (c) => ordered.some((p) => p.data.category === c) || EXTRA_CASES.some((e) => e.category === c),
+  (c) => ordered.some((p) => categoriesOf(p).includes(c)) || EXTRA_CASES.some((e) => e.category === c),
 );
 const tone = (i: number) => `--v:var(--c${(i % 4) + 1})`;
+const lab = FER_LAB.slugs
+  .map((s) => ordered.find((p) => p.data.slug === s))
+  .filter((p) => p && p.data.format === 'v2');
 const title = 'Fernando Pérez González · Integration & DataOps Engineer';
 const titleEs = 'Fernando Pérez González · Ingeniero de integración y DataOps';
 // US citizenship stays out of the skill chips; work authorization is already stated in the header.
@@ -100,6 +103,30 @@ const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !
   </div>
 </section>
 
+<section id="laboratorio" data-spy="laboratorio" data-theme="light" class="bn">
+  <div class="wrap">
+    <p class="kick"><T t={FER_LAB.kicker} /></p>
+    <h2 style="margin:.6rem 0 .8rem"><T t={FER_LAB.title} /> <em class="s"><T t={FER_LAB.accent} /></em></h2>
+    <p class="lead"><T t={FER_LAB.lead} /></p>
+    <div class="labs">
+      {lab.map((p) => {
+        const d = p!.data as any;
+        return (
+          <article class="lab-demo rv">
+            <h3><T t={d.title} /></h3>
+            <p><T t={d.card.desc} /></p>
+            <span class="m"><T t={d.card.metric} /></span>
+            <div class="lab-acts">
+              <a class="btn pri" href={d.demoUrl} target="_blank" rel="noopener"><T t={FER_LAB.demo} /> ↗</a>
+              <a class="btn" href={projectUrl(d.slug)}><T t={FER_LAB.read} /></a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
 <section id="casos" data-spy="casos" data-theme="dark">
   <div class="wrap">
     <p class="kick"><T t={WORK.kicker} /></p>
@@ -114,9 +141,9 @@ const caps = CAPS.groups.map((g) => ({ ...g, items: g.items.filter((x) => x.en !
         {ordered.map((p, i) => {
           const d = p.data;
           return (
-            <a class="wc rv" href={projectUrl(d.slug)} data-c={d.category}>
+            <a class="wc rv" href={projectUrl(d.slug)} data-c={categoriesOf(p).join(' ')}>
               <div class="v" style={tone(i)}>
-                <span class="chip"><T t={CATEGORIES[d.category]} /></span>
+                <span class="chip"><T t={CATEGORIES[categoriesOf(p)[0]]} /></span>
                 <div class="ic" set:html={d.card!.icon} />
               </div>
               <div class="b">

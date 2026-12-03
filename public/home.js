@@ -70,7 +70,7 @@
   var fbtns = $$('#grid-work .filters button'), cards = $$('#grid-work .wc');
   function setFilter(k) {
     fbtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
-    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.dataset.c === k); });
+    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.dataset.c.split(' ').indexOf(k) >= 0); });
   }
   fbtns.forEach(function (b) { b.addEventListener('click', function () { setFilter(b.dataset.k); }); });
   $$('[data-filter]').forEach(function (a) {

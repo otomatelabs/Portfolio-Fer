@@ -2,15 +2,15 @@
 import T from '../components/T.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { getProjects, sortForGrid, projectUrl, type Project } from '../lib/projects';
+import { getProjects, sortForGrid, categoriesOf, projectUrl, type Project } from '../lib/projects';
 import { CATEGORIES, ICONS, EXTRA_CASES, HERO, FLOW, SERVICES, RESULTS, WORK, LAB, CAPS, METHOD, FAQ, CONTACT, LINKS, type Category } from '../lib/home';
 
-const listed = sortForGrid(await getProjects());
+const listed = sortForGrid(await getProjects(), 'home');
 const featured = listed.filter((p) => p.data.featured).slice(0, 3);
 const rest = listed.filter((p) => !featured.includes(p));
 // Categories present in the grid (in a stable order), so a filter never leads to an empty list.
 const present = (Object.keys(CATEGORIES) as Category[]).filter(
-  (c) => rest.some((p) => p.data.category === c) || EXTRA_CASES.some((e) => e.category === c),
+  (c) => rest.some((p) => categoriesOf(p).includes(c)) || EXTRA_CASES.some((e) => e.category === c),
 );
 const tone = (i: number) => `--v:var(--c${(i % 4) + 1})`;
 const title = 'Otomate Labs · Automation, AI and data for operations';
@@ -148,9 +148,9 @@ const description =
       {featured.map((p, i) => {
         const d = p.data;
         return (
-          <a class="wc feat rv" href={projectUrl(d.slug)} data-c={d.category}>
+          <a class="wc feat rv" href={projectUrl(d.slug)} data-c={categoriesOf(p).join(' ')}>
             <div class="v" style={tone(i)}>
-              <span class="chip"><T t={CATEGORIES[d.category]} /></span>
+              <span class="chip"><T t={CATEGORIES[categoriesOf(p)[0]]} /></span>
               <div class="ic" set:html={d.card!.icon} />
             </div>
             <div class="b">
@@ -190,9 +190,9 @@ const description =
         {rest.map((p, i) => {
           const d = p.data;
           return (
-            <a class="wc rv" href={projectUrl(d.slug)} data-c={d.category}>
+            <a class="wc rv" href={projectUrl(d.slug)} data-c={categoriesOf(p).join(' ')}>
               <div class="v" style={tone(i + 3)}>
-                <span class="chip"><T t={CATEGORIES[d.category]} /></span>
+                <span class="chip"><T t={CATEGORIES[categoriesOf(p)[0]]} /></span>
                 <div class="ic" set:html={d.card!.icon} />
               </div>
               <div class="b">

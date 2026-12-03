@@ -7,3 +7,12 @@
 .fx-job ul { padding-left: 1.1rem; color: var(--ot-text-secondary); }
 .fx-job li { margin: .35rem 0; }
 .cta-end .btn { margin: .3rem; }
+
+/* Lab: the public demos, two per row on wide screens. */
+.labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.8rem; }
+.lab-demo { display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem; border: 1.5px solid var(--ot-border); border-radius: 1.25rem; background: var(--ot-surface); }
+.lab-demo h3 { font-size: 1.2rem; }
+.lab-demo p { color: var(--ot-text-secondary); font-size: .95rem; flex: 1; }
+.lab-demo .m { font: 600 .78rem var(--ot-font-mono); color: var(--ot-success); }
+.lab-acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+@media (max-width: 860px) { .labs { grid-template-columns: 1fr; } .lab-demo { padding: 1.3rem; } }
