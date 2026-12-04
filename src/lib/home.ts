@@ -114,30 +114,6 @@ export const EXTRA_CASES = [
     "tech": "Python · FastAPI · LaTeX"
   },
   {
-    "slug": "flotilla",
-    "category": "data",
-    "tags": [
-      "Python",
-      "FastAPI",
-      "SQLite"
-    ],
-    "icon": "spark",
-    "title": {
-      "es": "Analítica para arrendadora de vehículos con asistente de IA (demo)",
-      "en": "Fleet Leasing Analytics with AI Assistant (demo)"
-    },
-    "desc": {
-      "es": "Rentabilidad por unidad, cartera vencida y cotizador, con asistente en español y servidor MCP. El modelo no hace cuentas y su SQL corre en solo lectura. Datos ficticios.",
-      "en": "Per-unit profitability, overdue receivables and a lease quoter, with a Spanish-language assistant and an MCP server. The model never does the math and its SQL runs read-only. Fictional data."
-    },
-    "metric": {
-      "es": "104 pruebas automáticas",
-      "en": "104 automated tests"
-    },
-    "tech": "Python · FastAPI · SQLite",
-    "href": "https://github.com/Rimuru022/flotilla"
-  },
-  {
     "slug": "doorflex",
     "category": "custom",
     "tags": [

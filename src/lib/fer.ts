@@ -25,7 +25,7 @@ export const FER_LAB = {
   accent: l('probar ahora', 'try right now'),
   lead: l('Problemas de operación resueltos de punta a punta, con datos sintéticos: sin cuenta y sin documentos propios.',
     'Operations problems solved end to end, with synthetic data: no account and no documents of your own.'),
-  slugs: ['originacion-arrendamiento', 'auditoria-valor-aduanero'],
+  slugs: ['originacion-arrendamiento', 'analitica-arrendadora', 'auditoria-valor-aduanero'],
   demo: l('Probar la demo', 'Try the demo'),
   read: l('Leer el caso', 'Read the case'),
 };
