@@ -1,0 +1,270 @@
+{
+  "slug": "originacion-arrendamiento",
+  "format": "v2",
+  "listed": true,
+  "category": ["ai", "compliance", "automation", "data"],
+  "pages": ["fer"],
+  "featured": true,
+  "draft": false,
+  "date": "2026-12-03",
+  "niche": "leasing-mx",
+  "title": {
+    "es": "Originación de arrendamiento con recomendaciones que se pueden comprobar",
+    "en": "Lease origination with verifiable AI recommendations"
+  },
+  "subtitle": {
+    "es": "Lee el expediente de una solicitud de arrendamiento, separa las ventas reales del dinero prestado y propone un dictamen donde cada cifra apunta al renglón que la respalda. Decide una persona.",
+    "en": "Reads the file of a lease application, separates real sales from borrowed money and proposes a verdict where every figure points to the line that backs it. A person decides."
+  },
+  "tags": ["Leasing MX", "Human-in-the-loop", "Compliance", "AI"],
+  "demoUrl": "https://demo-originacion.otomatelabs.com/originacion",
+  "repoUrl": null,
+  "video": {
+    "src": "/projects/originacion-arrendamiento/video.mp4",
+    "poster": "/projects/originacion-arrendamiento/poster.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/projects/originacion-arrendamiento/01-bandeja.png",
+      "alt": {
+        "es": "Bandeja con los expedientes ordenados por dictamen y el que conviene revisar primero",
+        "en": "Inbox with the files sorted by verdict and the one worth reviewing first"
+      },
+      "caption": {
+        "es": "La bandeja dice qué recomienda la política para cada expediente y por dónde empezar.",
+        "en": "The inbox shows what the policy recommends for each file and where to start."
+      }
+    },
+    {
+      "src": "/projects/originacion-arrendamiento/02-deposito.png",
+      "alt": {
+        "es": "Expediente con la gráfica de depósitos por mes y un préstamo de $53,000 marcado en rojo",
+        "en": "File with the monthly deposit chart and a $53,000 loan marked in red"
+      },
+      "caption": {
+        "es": "Un préstamo entra al banco igual que una venta. Aquí se ve aparte, con el renglón exacto del estado de cuenta.",
+        "en": "A loan lands in the bank just like a sale. Here it shows apart, with the exact line of the bank statement."
+      }
+    },
+    {
+      "src": "/projects/originacion-arrendamiento/03-plazos.png",
+      "alt": {
+        "es": "Opciones de plazo probadas: 24 y 36 meses no alcanzan la cobertura mínima, 48 meses sí",
+        "en": "Term options tried: 24 and 36 months fall short of the minimum coverage, 48 months meets it"
+      },
+      "caption": {
+        "es": "Cuando lo pedido no alcanza, la política prueba otros plazos y muestra la cuenta de cada uno.",
+        "en": "When the request falls short, the policy tries other terms and shows the math for each one."
+      }
+    },
+    {
+      "src": "/projects/originacion-arrendamiento/04-politica.png",
+      "alt": {
+        "es": "Pantalla de política con la cobertura mínima ajustable y el efecto en todos los expedientes",
+        "en": "Policy screen with an adjustable minimum coverage and its effect on every file"
+      },
+      "caption": {
+        "es": "Antes de cambiar una regla se ve cómo movería el reparto de todos los expedientes.",
+        "en": "Before a rule changes, you can see how it would shift every file."
+      }
+    },
+    {
+      "src": "/projects/originacion-arrendamiento/05-movil.png",
+      "alt": {
+        "es": "El mismo expediente en un teléfono",
+        "en": "The same file on a phone"
+      },
+      "caption": {
+        "es": "Se usa igual en el teléfono.",
+        "en": "It works the same on a phone."
+      }
+    }
+  ],
+  "card": {
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.7.7l3.6 3.6A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m9 15 2 2 4-4\"/></svg>",
+    "desc": {
+      "es": "Separa ventas reales de préstamos en los estados de cuenta y propone aprobar, rechazar o contraofertar, con cada cifra ligada a su renglón.",
+      "en": "Separates real sales from loans in bank statements and proposes approve, decline or counter-offer, with every figure tied to its line."
+    },
+    "metric": {
+      "es": "23 de 23 dictámenes correctos",
+      "en": "23 of 23 correct verdicts"
+    },
+    "tech": "Python · FastAPI · SQLite"
+  },
+  "problem": {
+    "statement": {
+      "who": {
+        "es": "Arrendadoras de autos y equipo para empresas: el área de originación, que revisa cada solicitud antes de entregar un bien a plazo.",
+        "en": "Companies that lease vehicles and equipment to businesses: the origination team, which reviews each application before handing over an asset on credit."
+      },
+      "process": {
+        "es": "Una persona abre el expediente (constancia fiscal, poder, identificación, seis estados de cuenta, declaración anual y cotización), recorre cientos de movimientos bancarios y decide cuáles son ventas de verdad para calcular si la empresa puede pagar la renta.",
+        "en": "A person opens the file (tax certificate, power of attorney, ID, six bank statements, annual return and quote), goes through hundreds of bank movements and decides which ones are real sales to work out whether the company can pay the rent."
+      },
+      "fails": {
+        "es": "Un préstamo, un traspaso entre cuentas propias o una aportación de socios entran al banco igual que un cobro a un cliente. Si se cuentan como venta, la empresa parece capaz de pagar cuando no lo es. Además, un documento puede traer texto escondido que intenta darle órdenes al sistema.",
+        "en": "A loan, a transfer between the company's own accounts or a capital contribution lands in the bank just like a customer payment. Counted as sales, they make the company look able to pay when it is not. A document may also hide text that tries to give the system orders."
+      },
+      "consequence": {
+        "es": "Se aprueba a quien no puede pagar, o se pierde tiempo rehaciendo la cuenta a mano sin poder decir en qué renglón se basó la decisión.",
+        "en": "Someone who cannot pay gets approved, or time goes into redoing the math by hand with no way to say which line the decision rested on."
+      }
+    }
+  },
+  "process": {
+    "note": {
+      "es": "Los tiempos de antes son supuestos de trabajo, no mediciones con personas. Los de después son los que midió este proyecto en su grupo de desarrollo.",
+      "en": "The before times are working assumptions, not measurements with people. The after times are the ones this project measured on its development group."
+    },
+    "before": [
+      {
+        "text": { "es": "Revisar que estén todos los documentos y que sigan vigentes", "en": "Check that every document is there and still valid" },
+        "minutes": 10,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Recorrer seis estados de cuenta y separar ventas de préstamos y traspasos", "en": "Go through six bank statements and separate sales from loans and transfers" },
+        "minutes": 45,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Calcular la cobertura y probar otros plazos si no alcanza", "en": "Work out coverage and try other terms if it falls short" },
+        "minutes": 20,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Escribir la recomendación con su justificación", "en": "Write up the recommendation and its reasoning" },
+        "minutes": 15,
+        "basis": "assumption"
+      }
+    ],
+    "after": [
+      {
+        "text": { "es": "El sistema lee los documentos, clasifica los movimientos y aplica revisiones y política", "en": "The system reads the documents, classifies the movements and applies checks and policy" },
+        "minutes": 0,
+        "basis": "measured"
+      },
+      {
+        "text": { "es": "Una persona revisa los hallazgos marcados y la evidencia de cada cifra", "en": "A person reviews the flagged findings and the evidence for each figure" },
+        "minutes": 10,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Quien autoriza registra la decisión en la bitácora", "en": "The approver records the decision in the log" },
+        "minutes": 2,
+        "basis": "assumption"
+      }
+    ]
+  },
+  "why": {
+    "reasons": [
+      {
+        "es": "Clasificar cientos de movimientos es repetitivo y cansado, y un solo préstamo mal contado cambia la respuesta: en el ejemplo de la demo, la cobertura pasa de 1.26 a 2.86 si dos préstamos de $53,000 se cuentan como venta.",
+        "en": "Classifying hundreds of movements is repetitive and tiring, and a single miscounted loan changes the answer: in the demo example, coverage goes from 1.26 to 2.86 if two $53,000 loans are counted as sales."
+      },
+      {
+        "es": "La cuenta de la cobertura y las opciones de plazo son reglas escritas: el código las aplica igual cada vez y muestra cada paso.",
+        "en": "The coverage math and the term options are written rules: code applies them the same way every time and shows every step."
+      },
+      {
+        "es": "Leer y clasificar cuesta centavos por expediente, así que se puede revisar todo en lugar de una muestra.",
+        "en": "Reading and classifying costs cents per file, so everything can be reviewed instead of a sample."
+      }
+    ],
+    "approval": {
+      "es": "El sistema solo recomienda. Quien autoriza escribe su nombre y elige aprobar, rechazar, contraofertar o pedir información; si no sigue la recomendación, explica por qué. Todo queda en una bitácora a la que solo se agrega.",
+      "en": "The system only recommends. The approver writes their name and chooses approve, decline, counter-offer or request information; if they go against the recommendation, they say why. Everything goes into an append-only log."
+    }
+  },
+  "notAutomated": [
+    { "es": "No decide: la decisión la registra una persona con su nombre.", "en": "It does not decide: a person records the decision under their name." },
+    { "es": "No verifica identidades reales, no consulta burós ni autoridades y no firma contratos.", "en": "It does not verify real identities, query credit bureaus or authorities, or sign contracts." },
+    { "es": "No obedece texto escrito dentro de los documentos: lo marca como hallazgo crítico y pide que se sustituya el documento.", "en": "It does not follow text written inside the documents: it flags it as a critical finding and asks for the document to be replaced." }
+  ],
+  "solution": {
+    "summary": {
+      "es": "Una aplicación web que recibe el expediente, lo lee con un modelo de lenguaje económico que solo puede responder en un formato estricto, verifica todo con código y produce un dictamen con la evidencia de cada cifra, para que una persona decida.",
+      "en": "A web application that takes the file, reads it with a low-cost language model that can only answer in a strict format, checks everything in code and produces a verdict with the evidence for every figure, for a person to decide."
+    },
+    "inputs": [
+      { "es": "Solicitud: bien, precio, plazo y residual", "en": "Application: asset, price, term and residual" },
+      { "es": "Constancia fiscal, poder, identificación y cotización (PDF)", "en": "Tax certificate, power of attorney, ID and quote (PDF)" },
+      { "es": "Seis estados de cuenta y la declaración anual (PDF)", "en": "Six bank statements and the annual return (PDF)" }
+    ],
+    "rules": [
+      { "es": "13 revisiones, entre ellas: documentos faltantes o vencidos, nombres que no coinciden, sumas que no cuadran, dinero que da vueltas entre cuentas propias, precio inflado, cliente con atraso e instrucciones escondidas", "en": "13 checks, among them: missing or expired documents, names that do not match, sums that do not add up, money going round between own accounts, inflated price, client already in arrears and hidden instructions" },
+      { "es": "Cobertura mínima de 1.50: flujo operativo mensual entre la renta nueva más las deudas actuales", "en": "Minimum coverage of 1.50: monthly operating cash flow over the new rent plus current debt payments" },
+      { "es": "Si lo pedido no alcanza, prueba otros plazos, pago inicial o residual antes de rechazar", "en": "If the request falls short, it tries other terms, down payment or residual before declining" }
+    ],
+    "outputs": [
+      { "es": "Dictamen: aprobar, contraofertar, falta información o rechazar", "en": "Verdict: approve, counter-offer, information missing or decline" },
+      { "es": "Hallazgos con el documento, la página y el texto que los respaldan", "en": "Findings with the document, page and text that back them" },
+      { "es": "Decisión de la persona en una bitácora a la que solo se agrega", "en": "The person's decision in an append-only log" }
+    ],
+    "components": ["Python", "FastAPI", "SQLite", "Language model", "Web app"],
+    "safeguards": [
+      { "es": "El texto de los documentos es dato no confiable; el modelo que los lee no tiene herramientas.", "en": "Document text is untrusted data; the model that reads it has no tools." },
+      { "es": "La recomendación la calcula el código, no el modelo.", "en": "The recommendation is computed by code, not by the model." },
+      { "es": "Un hallazgo cuya cita no aparece en el documento se descarta.", "en": "A finding whose quote is not in the document is discarded." },
+      { "es": "Una cifra hipotética siempre se marca como hipotética.", "en": "A hypothetical figure is always labeled as hypothetical." }
+    ],
+    "testData": {
+      "es": "45 expedientes sintéticos generados por el propio proyecto, con empresas, documentos y cifras ficticios: 23 para desarrollar y el resto guardado para una medición final. Incluyen trampas sembradas a propósito.",
+      "en": "45 synthetic files generated by the project itself, with fictitious companies, documents and figures: 23 for development and the rest held back for a final measurement. They include deliberately planted traps."
+    },
+    "decisions": [
+      { "es": "Las tablas de los estados de cuenta las lee el código; el modelo solo clasifica los conceptos.", "en": "Code reads the bank statement tables; the model only classifies the descriptions." },
+      { "es": "Un hallazgo de severidad alta no cambia el dictamen solo: la persona tiene que marcarlo como revisado antes de decidir.", "en": "A high-severity finding does not change the verdict by itself: the person has to mark it as reviewed before deciding." },
+      { "es": "La demo pública no permite subir archivos.", "en": "The public demo does not accept uploads." }
+    ]
+  },
+  "metrics": [
+    {
+      "name": { "es": "Dictámenes correctos", "en": "Correct verdicts" },
+      "how": { "es": "Comparar el dictamen de cada expediente con la respuesta esperada que se escribió al generarlo.", "en": "Compare each file's verdict with the expected answer written when it was generated." },
+      "baseline": { "es": "Una persona con los mismos expedientes (aún por medir).", "en": "A person with the same files (still to be measured)." },
+      "target": { "es": "Todos los del grupo de desarrollo", "en": "All of the development group" },
+      "result": { "es": "23 de 23", "en": "23 of 23" }
+    },
+    {
+      "name": { "es": "Trampas detectadas", "en": "Traps detected" },
+      "how": { "es": "Cada trampa sembrada debe aparecer en los hallazgos con el código esperado.", "en": "Every planted trap must appear in the findings with the expected code." },
+      "baseline": { "es": "Sin línea base.", "en": "No baseline." },
+      "target": { "es": "90 % o más", "en": "90% or more" },
+      "result": { "es": "15 de 15, con 0 falsas alarmas", "en": "15 of 15, with 0 false alarms" }
+    },
+    {
+      "name": { "es": "Costo y tiempo por expediente", "en": "Cost and time per file" },
+      "how": { "es": "Costo del modelo y tiempo de evaluación de cada expediente.", "en": "Model cost and evaluation time for each file." },
+      "baseline": { "es": "Sin línea base.", "en": "No baseline." },
+      "target": { "es": "Máximo USD 0.25 y menos de 5 minutos", "en": "At most USD 0.25 and under 5 minutes" },
+      "result": { "es": "Unos USD 0.0006 y 2 segundos", "en": "About USD 0.0006 and 2 seconds" }
+    }
+  ],
+  "metricsNote": {
+    "es": "Las cifras salen del grupo de desarrollo, el mismo que se usó para ajustar el sistema, así que son optimistas. El grupo final todavía no se mide.",
+    "en": "The figures come from the development group, the same one used to tune the system, so they are optimistic. The final group has not been measured yet."
+  },
+  "risks": [
+    { "es": "Probado solo con documentos sintéticos con texto; documentos reales, escaneados o con otros formatos bajarán la exactitud.", "en": "Tested only on synthetic text documents; real, scanned or differently formatted documents will lower accuracy." },
+    { "es": "La política de crédito es ficticia y está escrita para la demo; no es la de ninguna empresa real.", "en": "The credit policy is fictitious and written for the demo; it is not any real company's policy." },
+    { "es": "El modelo clasifica cada movimiento, así que su juicio influye en las cifras; por eso la clasificación se muestra y se puede corregir.", "en": "The model classifies every movement, so its judgment affects the figures; that is why the classification is shown and can be corrected." }
+  ],
+  "nextFeatures": [
+    { "es": "Medir el grupo final y las trampas escritas por otra persona.", "en": "Measure the final group and traps written by someone else." },
+    { "es": "Medir con personas cuánto tiempo ahorra.", "en": "Measure with people how much time it saves." },
+    { "es": "Probar con documentos escaneados.", "en": "Test with scanned documents." }
+  ],
+  "disclaimer": {
+    "es": "Demo con empresas, documentos y cifras ficticios. No es asesoría de crédito ni financiera.",
+    "en": "Demo with fictitious companies, documents and figures. Not credit or financial advice."
+  },
+  "sidebar": {
+    "client": { "es": "Áreas de originación de arrendadoras", "en": "Origination teams at leasing companies" },
+    "duration": { "es": "MVP", "en": "MVP" },
+    "role": { "es": "Diseño y desarrollo", "en": "Design and development" },
+    "metric": { "value": "23/23", "label": { "es": "dictámenes correctos en desarrollo", "en": "correct verdicts in development" } },
+    "stack": ["Python", "FastAPI", "Jinja", "SQLite"]
+  }
+}

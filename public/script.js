@@ -10,8 +10,8 @@
     
     function getTheme() {
         const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored === 'light' || stored === 'dark') return stored;
-        return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        // The home and /fer are always dark, so case pages stay dark until the visitor picks light with the switch.
+        return stored === 'light' ? 'light' : 'dark';
     }
     
     function applyTheme(theme) {

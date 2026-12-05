@@ -11,11 +11,24 @@ export const FER_LINKS = {
 };
 
 export const FER_NAV = [
+  { k: 'laboratorio', t: l('Laboratorio', 'Lab') },
   { k: 'casos', t: l('Proyectos', 'Projects') },
   { k: 'experiencia', t: l('Experiencia', 'Experience') },
   { k: 'capacidades', t: l('Habilidades', 'Skills') },
   { k: 'contacto', t: l('Contacto', 'Contact') },
 ];
+
+// Lab: the public demos anyone can try. Title, description, metric and link come from each case's data.
+export const FER_LAB = {
+  kicker: l('Laboratorio', 'Lab'),
+  title: l('Demos que puedes', 'Demos you can'),
+  accent: l('probar ahora', 'try right now'),
+  lead: l('Problemas de operación resueltos de punta a punta, con datos sintéticos: sin cuenta y sin documentos propios.',
+    'Operations problems solved end to end, with synthetic data: no account and no documents of your own.'),
+  slugs: ['originacion-arrendamiento', 'analitica-arrendadora', 'auditoria-valor-aduanero'],
+  demo: l('Probar la demo', 'Try the demo'),
+  read: l('Leer el caso', 'Read the case'),
+};
 
 export const FER_HERO = {
   name: 'Fernando Pérez González',

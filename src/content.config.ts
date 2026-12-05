@@ -4,8 +4,12 @@ import { z } from 'astro/zod';
 
 // Bilingual string. The LinkedIn pipeline always writes both languages.
 const L = z.object({ es: z.string().min(1), en: z.string().min(1) });
-// Home grid: one category per case (drives the filter) and an optional "featured" flag (max 3 on the home).
+// Project grids: categories drive the filter, and an optional "featured" flag (max 3 per grid).
 const category = z.enum(['compliance', 'automation', 'data', 'ai', 'infra', 'custom']);
+// v2 cases may sit in several categories; the first one is the chip on the card.
+const categories = z.union([category, z.array(category).min(1)]);
+// Pages whose project grid lists the case: the company home, the personal page (/fer), or both.
+const pages = z.array(z.enum(['home', 'fer'])).min(1).default(['home', 'fer']);
 const keyed = z.object({ key: z.string().nullable(), text: z.string() }).nullable();
 
 // Pre-Astro case studies: card fields are structured, page body is the original HTML (translated by i18n.js keys).
@@ -14,6 +18,7 @@ const legacy = z.object({
   format: z.literal('legacy'),
   listed: z.boolean(),
   category,
+  pages,
   featured: z.boolean().default(false),
   pageTitle: z.string(),
   title: z.string(),
@@ -68,7 +73,8 @@ const v2 = z
     slug: z.string().regex(/^[a-z0-9-]+$/),
     format: z.literal('v2'),
     listed: z.boolean().default(true),
-    category,
+    category: categories,
+    pages,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     date: z.coerce.date(),
@@ -86,7 +92,8 @@ const v2 = z
     gallery: z.array(media).default([]),
     card: z.object({ icon: z.string(), desc: L, metric: L, tech: z.string() }),
     problem: z.object({ statement: z.object({ who: L, process: L, fails: L, consequence: L }) }),
-    evidence: z.array(evidence).min(2),
+    // Optional: a case may cite no third parties at all.
+    evidence: z.array(evidence).default([]),
     process: z.object({
       note: L.optional(),
       noteRef: z.number().int().min(1).optional(),
@@ -109,13 +116,16 @@ const v2 = z
       .array(z.object({ name: L, how: L, baseline: L, target: L, result: L }))
       .min(1),
     metricsNote: L.optional(),
-    existing: z.object({
-      items: z.array(z.object({ name: z.string(), url: z.url(), what: L })).min(1),
-      differentiator: L,
-    }),
+    existing: z
+      .object({
+        items: z.array(z.object({ name: z.string(), url: z.url(), what: L })).default([]),
+        differentiator: L,
+      })
+      .optional(),
     risks: z.array(L).default([]),
     nextFeatures: z.array(L).default([]),
-    sources: z.array(source).min(3),
+    sources: z.array(source).default([]),
+    disclaimer: L.optional(),
     sidebar: z.object({
       client: L,
       duration: L,

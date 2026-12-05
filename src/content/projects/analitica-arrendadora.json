@@ -1,0 +1,269 @@
+{
+  "slug": "analitica-arrendadora",
+  "format": "v2",
+  "listed": true,
+  "category": ["data", "ai"],
+  "pages": ["fer"],
+  "featured": false,
+  "draft": false,
+  "date": "2026-11-20",
+  "niche": "leasing-mx",
+  "title": {
+    "es": "Analítica para arrendadora de vehículos con asistente de IA",
+    "en": "Fleet leasing analytics with an AI assistant"
+  },
+  "subtitle": {
+    "es": "Contesta las tres preguntas de cada semana en una arrendadora: qué deja dinero, quién nos debe y cuánto cobrar en una operación nueva. Un asistente en español responde lo demás, y cada cifra sale del mismo cálculo.",
+    "en": "Answers the three weekly questions at a leasing company: what makes money, who owes us and what to charge on a new deal. A Spanish-language assistant answers the rest, and every figure comes from the same calculation."
+  },
+  "tags": ["Leasing MX", "Data", "AI", "MCP"],
+  "demoUrl": "https://demo-originacion.otomatelabs.com/tablero",
+  "repoUrl": "https://github.com/Rimuru022/flotilla",
+  "video": {
+    "src": "/projects/analitica-arrendadora/video.mp4",
+    "poster": "/projects/analitica-arrendadora/poster.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/projects/analitica-arrendadora/01-tablero.png",
+      "alt": {
+        "es": "Tablero con utilización, renta vigente, utilidad económica, cartera vencida y la gráfica de ingreso contra costo por mes",
+        "en": "Dashboard with utilization, active rent, economic profit, overdue receivables and the monthly revenue against cost chart"
+      },
+      "caption": {
+        "es": "Utilidad económica de los últimos 12 meses cerrados: ingreso, gastos, depreciación y costo de fondeo, mes por mes.",
+        "en": "Economic profit over the last 12 closed months: revenue, expenses, depreciation and funding cost, month by month."
+      }
+    },
+    {
+      "src": "/projects/analitica-arrendadora/02-oportunidades.png",
+      "alt": {
+        "es": "Oportunidades: $1.4 M entre unidades paradas, contratos bajo su costo y cobranza recuperable",
+        "en": "Opportunities: $1.4 M across idle units, contracts below cost and recoverable collections"
+      },
+      "caption": {
+        "es": "Dinero que se puede ganar o recuperar, calculado unidad por unidad y cliente por cliente; cada monto se abre para ver su cuenta.",
+        "en": "Money that can be earned or recovered, worked out unit by unit and client by client; every amount opens to show its math."
+      }
+    },
+    {
+      "src": "/projects/analitica-arrendadora/03-cartera.png",
+      "alt": {
+        "es": "Cartera vencida con la alerta temprana: clientes ordenados por puntaje de riesgo y monto expuesto",
+        "en": "Overdue receivables with the early warning: clients sorted by risk score and exposed amount"
+      },
+      "caption": {
+        "es": "La alerta mira cómo pagó cada cliente en los últimos 6 meses para avisar antes de que la deuda llegue a 90 días.",
+        "en": "The warning looks at how each client paid over the last 6 months to flag them before the debt reaches 90 days."
+      }
+    },
+    {
+      "src": "/projects/analitica-arrendadora/04-simulador.png",
+      "alt": {
+        "es": "Simulador con tasa de fondeo, precio de usados, incobrables y utilización, y su efecto en la utilidad",
+        "en": "Simulator with funding rate, used-unit price, bad debt and utilization, and their effect on profit"
+      },
+      "caption": {
+        "es": "¿Qué pasa con la utilidad si sube el fondeo o baja el precio de los usados? Una variable a la vez, con efectos a la vista.",
+        "en": "What happens to profit if funding gets more expensive or used units sell for less? One variable at a time, with visible effects."
+      }
+    },
+    {
+      "src": "/projects/analitica-arrendadora/05-movil.png",
+      "alt": {
+        "es": "Las oportunidades en un teléfono",
+        "en": "The opportunities on a phone"
+      },
+      "caption": {
+        "es": "Se usa igual en el teléfono.",
+        "en": "It works the same on a phone."
+      }
+    }
+  ],
+  "card": {
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/></svg>",
+    "desc": {
+      "es": "Rentabilidad por unidad, cartera vencida con alerta temprana y cotizador, con asistente en español y servidor MCP. El modelo no hace cuentas y su SQL corre en solo lectura.",
+      "en": "Per-unit profitability, overdue receivables with an early warning and a lease quoter, with a Spanish-language assistant and an MCP server. The model never does the math and its SQL runs read-only."
+    },
+    "metric": {
+      "es": "107 pruebas automáticas",
+      "en": "107 automated tests"
+    },
+    "tech": "Python · FastAPI · SQLite"
+  },
+  "problem": {
+    "statement": {
+      "who": {
+        "es": "Arrendadoras de vehículos (arrendamiento puro): la dirección y las áreas de finanzas y cobranza.",
+        "en": "Vehicle leasing companies (operating leases): management and the finance and collections teams."
+      },
+      "process": {
+        "es": "Cada semana alguien exporta rentas, pagos y gastos a una hoja de cálculo, cruza la depreciación y el costo de fondeo de cada unidad, arma el reporte de cartera vencida y cotiza las operaciones nuevas a mano.",
+        "en": "Every week someone exports rents, payments and expenses to a spreadsheet, matches each unit's depreciation and funding cost, builds the overdue receivables report and quotes new deals by hand."
+      },
+      "fails": {
+        "es": "Un margen sano de toda la flota esconde modelos que pierden dinero, y el reporte de antigüedad solo dice quién ya debe: un cliente que paga tarde casi siempre se ve tranquilo hasta que su deuda llega a 90 días.",
+        "en": "A healthy margin for the whole fleet hides models that lose money, and the aging report only says who already owes: a client who nearly always pays late looks fine until their debt reaches 90 days."
+      },
+      "consequence": {
+        "es": "Se compran unidades que no rinden, se cobra tarde y cada pregunta nueva de la dirección se vuelve otra hoja de cálculo.",
+        "en": "Units that do not pay off get bought, collection starts late and every new question from management turns into another spreadsheet."
+      }
+    }
+  },
+  "process": {
+    "note": {
+      "es": "Los tiempos son supuestos de trabajo, no mediciones con personas.",
+      "en": "The times are working assumptions, not measurements with people."
+    },
+    "before": [
+      {
+        "text": { "es": "Exportar rentas, pagos y gastos a una hoja de cálculo", "en": "Export rents, payments and expenses to a spreadsheet" },
+        "minutes": 30,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Cruzar depreciación y costo de fondeo por unidad para ver qué deja dinero", "en": "Match depreciation and funding cost per unit to see what makes money" },
+        "minutes": 90,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Armar la cartera vencida por cliente y rango de días", "en": "Build overdue receivables by client and age bracket" },
+        "minutes": 45,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Cotizar una operación nueva con residual, servicios e IVA", "en": "Quote a new deal with residual, services and VAT" },
+        "minutes": 20,
+        "basis": "assumption"
+      }
+    ],
+    "after": [
+      {
+        "text": { "es": "Abrir el tablero, la cartera y las oportunidades, ya calculados con los datos del día", "en": "Open the dashboard, receivables and opportunities, already computed with the day's data" },
+        "minutes": 5,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Preguntar al asistente lo que no está en una pantalla y revisar qué consultó", "en": "Ask the assistant what no screen shows and check what it queried" },
+        "minutes": 5,
+        "basis": "assumption"
+      },
+      {
+        "text": { "es": "Cotizar en el cotizador", "en": "Quote in the quoter" },
+        "minutes": 2,
+        "basis": "assumption"
+      }
+    ]
+  },
+  "why": {
+    "reasons": [
+      {
+        "es": "Las cuentas son las mismas cada semana y un error de depreciación o de fondeo cambia qué unidades parecen rentables. En la demo, con corte al 4 de diciembre de 2026, un margen de 14% en toda la flota convive con un modelo que pierde 45.7%.",
+        "en": "The math is the same every week, and a depreciation or funding mistake changes which units look profitable. In the demo, with a December 4, 2026 cutoff, a 14% margin for the whole fleet sits next to a model losing 45.7%."
+      },
+      {
+        "es": "El patrón de pago avisa meses antes que la antigüedad de la deuda: contra el historial de la demo, la alerta marcó a los dos clientes que terminaron rescindidos 106 y 134 días antes de que su deuda llegara a 90 días.",
+        "en": "The payment pattern warns months before the debt's age does: against the demo's history, the alert flagged both clients that ended up terminated 106 and 134 days before their debt reached 90 days."
+      },
+      {
+        "es": "Cada cifra sale de una sola capa de cálculo, así que la misma pregunta da el mismo número en el tablero, en el asistente y en el servidor MCP.",
+        "en": "Every figure comes from a single calculation layer, so the same question gives the same number on the dashboard, in the assistant and through the MCP server."
+      }
+    ],
+    "approval": {
+      "es": "El sistema no cobra, no rescinde contratos ni cambia tarifas. Muestra cifras y alertas con la cuenta a la vista; a qué cliente llamar, qué unidad vender o qué tasa ofrecer lo decide una persona.",
+      "en": "The system does not collect, terminate contracts or change rates. It shows figures and alerts with the math in view; which client to call, which unit to sell or which rate to offer is a person's decision."
+    }
+  },
+  "notAutomated": [
+    { "es": "No contacta clientes ni rescinde contratos.", "en": "It does not contact clients or terminate contracts." },
+    { "es": "No cambia datos: el asistente y el servidor MCP solo pueden leer.", "en": "It does not change data: the assistant and the MCP server can only read." },
+    { "es": "No sustituye la contabilidad: la utilidad económica es un indicador para decidir, no un estado financiero.", "en": "It does not replace accounting: economic profit is a decision metric, not a financial statement." }
+  ],
+  "solution": {
+    "summary": {
+      "es": "Una aplicación web con tablero, oportunidades, unidades, cartera con alerta temprana, simulador y cotizador. Un asistente en español contesta preguntas de negocio llamando a las mismas funciones que usan las pantallas, y un servidor MCP deja hacer lo mismo desde un agente de código.",
+      "en": "A web application with a dashboard, opportunities, units, receivables with an early warning, a simulator and a quoter. A Spanish-language assistant answers business questions by calling the same functions the screens use, and an MCP server allows the same from a coding agent."
+    },
+    "inputs": [
+      { "es": "Unidades: compra, costo, residual y vida útil", "en": "Units: purchase, cost, residual and useful life" },
+      { "es": "Contratos y rentas, con la fecha de cada pago", "en": "Contracts and rents, with the date of each payment" },
+      { "es": "Gastos por unidad: seguro, GPS, tenencia, mantenimiento y siniestros", "en": "Expenses per unit: insurance, GPS, ownership tax, maintenance and claims" }
+    ],
+    "rules": [
+      { "es": "Utilidad económica = ingreso devengado + resultado por venta - gastos - depreciación - costo de fondeo, en meses calendario cerrados", "en": "Economic profit = accrued revenue + gain on sale - expenses - depreciation - funding cost, over closed calendar months" },
+      { "es": "Cartera vencida en rangos de 1-30, 31-60, 61-90 y más de 90 días, con contratos rescindidos aparte", "en": "Overdue receivables in 1-30, 31-60, 61-90 and 90+ day brackets, with terminated contracts apart" },
+      { "es": "Alerta de 0 a 100 puntos con reglas a la vista: atraso promedio, proporción de rentas con más de 30 días y rentas sin pagar", "en": "A 0 to 100 point alert with visible rules: average delay, share of rents over 30 days late and unpaid rents" }
+    ],
+    "outputs": [
+      { "es": "Rentabilidad por unidad, modelo, categoría y cliente", "en": "Profitability by unit, model, category and client" },
+      { "es": "Clientes en riesgo, monto expuesto y oportunidades con su cuenta", "en": "At-risk clients, exposed amount and opportunities with their math" },
+      { "es": "Cotización con renta anticipada, residual, cuota de servicios, IVA, comisión y TIR", "en": "Quote with rent in advance, residual, service fee, VAT, fee and IRR" }
+    ],
+    "components": ["Python", "FastAPI", "SQLite", "Language model", "MCP", "Web app"],
+    "safeguards": [
+      { "es": "El modelo no hace cuentas: decide qué herramienta llamar y redacta; debajo de cada respuesta se ve qué consultó.", "en": "The model does no math: it picks which tool to call and writes; below each answer you can see what it queried." },
+      { "es": "El SQL que escribe el modelo se trata como entrada no confiable: la base autoriza cada acción al compilar, solo lectura.", "en": "SQL written by the model is treated as untrusted input: the database authorizes every action at compile time, read-only." },
+      { "es": "La conexión se abre en modo de solo lectura, con tope de filas y de tiempo.", "en": "The connection opens read-only, with row and time limits." }
+    ],
+    "testData": {
+      "es": "Una arrendadora ficticia con 4 años de historia simulada: compras, colocaciones, fin de contratos, rescisiones por falta de pago, ventas de unidades, siniestros y mantenimiento. Las rentas salen de la misma fórmula del cotizador y la demo se regenera cada noche con la fecha del día como corte.",
+      "en": "A fictitious leasing company with 4 years of simulated history: purchases, placements, contract ends, terminations for non-payment, unit sales, claims and maintenance. Rents come from the quoter's own formula and the demo regenerates every night with that day as the cutoff."
+    },
+    "decisions": [
+      { "es": "Una sola capa de cálculo: la web, el asistente y el servidor MCP solo la llaman.", "en": "A single calculation layer: the web app, the assistant and the MCP server only call it." },
+      { "es": "El SQL no se filtra con expresiones regulares; lo limita la propia base de datos.", "en": "SQL is not filtered with regular expressions; the database itself limits it." },
+      { "es": "La ventana de 12 meses usa meses cerrados, para no mezclar depreciación de un mes completo con rentas de medio mes.", "en": "The 12-month window uses closed months, so a full month of depreciation is never mixed with half a month of rent." }
+    ]
+  },
+  "metrics": [
+    {
+      "name": { "es": "Pruebas automáticas", "en": "Automated tests" },
+      "how": { "es": "Fórmulas contra valores externos, indicadores contra un caso calculado a mano, invariantes de los datos, asistente con un modelo falso, y web y MCP de punta a punta.", "en": "Formulas against external values, metrics against a hand-worked case, data invariants, the assistant with a fake model, and web and MCP end to end." },
+      "baseline": { "es": "Sin línea base.", "en": "No baseline." },
+      "target": { "es": "Todas en verde", "en": "All green" },
+      "result": { "es": "107 de 107", "en": "107 of 107" }
+    },
+    {
+      "name": { "es": "Consultas peligrosas rechazadas", "en": "Dangerous queries rejected" },
+      "how": { "es": "14 sentencias que borran, modifican, cambian el esquema, adjuntan otra base, cargan extensiones o leen el catálogo, más varias sentencias juntas y una consulta recursiva infinita. Se prueban también contra una conexión de escritura.", "en": "14 statements that delete, modify, change the schema, attach another database, load extensions or read the catalog, plus multiple statements at once and an infinite recursive query. They are also tested against a write connection." },
+      "baseline": { "es": "Sin línea base.", "en": "No baseline." },
+      "target": { "es": "Todas", "en": "All of them" },
+      "result": { "es": "16 de 16", "en": "16 of 16" }
+    },
+    {
+      "name": { "es": "Aviso antes de los 90 días", "en": "Warning before 90 days" },
+      "how": { "es": "Para cada cliente que terminó rescindido, se corre la alerta semana a semana con lo que se sabía entonces y se compara con el día en que su deuda cumplió 90 días.", "en": "For each client that ended up terminated, the alert runs week by week with what was known then and is compared with the day their debt turned 90 days old." },
+      "baseline": { "es": "El reporte de antigüedad avisa el día 90.", "en": "The aging report warns on day 90." },
+      "target": { "es": "Antes del día 90", "en": "Before day 90" },
+      "result": { "es": "2 de 2, con 106 y 134 días de anticipación", "en": "2 of 2, 106 and 134 days ahead" }
+    }
+  ],
+  "metricsNote": {
+    "es": "La prueba de la alerta usa la historia simulada de la demo con corte al 4 de diciembre de 2026, y son solo dos casos. Con datos reales hay que volver a medirla.",
+    "en": "The alert test uses the demo's simulated history with a December 4, 2026 cutoff, and it is only two cases. It has to be measured again on real data."
+  },
+  "risks": [
+    { "es": "Los datos son simulados; los supuestos de costo (seguro, GPS, tenencia, mantenimiento) son genéricos y cada arrendadora tiene los suyos.", "en": "The data is simulated; the cost assumptions (insurance, GPS, ownership tax, maintenance) are generic and every leasing company has its own." },
+    { "es": "Las respuestas del asistente dependen de que elija bien la herramienta; por eso se ve qué consultó.", "en": "The assistant's answers depend on it choosing the right tool; that is why what it queried is shown." },
+    { "es": "En la demo pública el asistente está apagado; el resto funciona igual.", "en": "In the public demo the assistant is turned off; everything else works the same." }
+  ],
+  "nextFeatures": [
+    { "es": "Conectarlo a una exportación real del sistema de la arrendadora.", "en": "Connect it to a real export from the leasing company's system." },
+    { "es": "Medir la alerta con la historia real de pagos.", "en": "Measure the alert on real payment history." },
+    { "es": "Medir con personas cuánto tiempo ahorra.", "en": "Measure with people how much time it saves." }
+  ],
+  "disclaimer": {
+    "es": "Demo con una empresa, clientes y cifras ficticios. No es asesoría financiera.",
+    "en": "Demo with a fictitious company, clients and figures. Not financial advice."
+  },
+  "sidebar": {
+    "client": { "es": "Dirección, finanzas y cobranza de arrendadoras", "en": "Management, finance and collections at leasing companies" },
+    "duration": { "es": "MVP", "en": "MVP" },
+    "role": { "es": "Diseño y desarrollo", "en": "Design and development" },
+    "metric": { "value": "2/2", "label": { "es": "rescisiones avisadas antes de 90 días", "en": "terminations flagged before 90 days" } },
+    "stack": ["Python", "FastAPI", "Jinja", "SQLite"]
+  }
+}
