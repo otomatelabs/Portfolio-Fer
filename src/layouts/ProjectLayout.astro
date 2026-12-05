@@ -18,6 +18,8 @@ const { title, description } = Astro.props;
     <Fragment set:html={head} />
     <link rel="stylesheet" href="/case-v2.css">
     <link rel="stylesheet" href="/chrome.css">
+    <!-- Applies a saved light theme before the first paint; script.js owns the switch. -->
+    <script is:inline>try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
