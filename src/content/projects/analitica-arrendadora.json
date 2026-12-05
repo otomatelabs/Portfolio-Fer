@@ -19,6 +19,10 @@
   "tags": ["Leasing MX", "Data", "AI", "MCP"],
   "demoUrl": "https://demo-originacion.otomatelabs.com/tablero",
   "repoUrl": "https://github.com/Rimuru022/flotilla",
+  "video": {
+    "src": "/projects/analitica-arrendadora/video.mp4",
+    "poster": "/projects/analitica-arrendadora/poster.jpg"
+  },
   "gallery": [
     {
       "src": "/projects/analitica-arrendadora/01-tablero.png",
