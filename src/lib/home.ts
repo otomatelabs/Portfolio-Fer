@@ -22,6 +22,30 @@ export const ICONS: Record<string, string> = {
 // Cards that have no page of their own (the rest of the grid comes from the content collection).
 export const EXTRA_CASES = [
   {
+    "slug": "otomatelabs-site",
+    "href": "https://otomatelabs.com/",
+    "category": "custom",
+    "tags": [
+      "Astro",
+      "Web Dev",
+      "i18n"
+    ],
+    "icon": "doc",
+    "title": {
+      "es": "Sitio bilingüe de Otomate Labs y portafolio personal",
+      "en": "Bilingual Otomate Labs Website & Personal Portfolio"
+    },
+    "desc": {
+      "es": "Diseñé y construí otomatelabs.com y esta página /fer en Astro: cambio español/inglés en cada página, casos de estudio generados desde archivos de contenido con esquema validado, demos en vivo y publicación automática en GitHub Pages con GitHub Actions.",
+      "en": "Designed and built otomatelabs.com and this /fer page in Astro: Spanish/English toggle on every page, case studies generated from schema-validated content files, live demos and automatic deploys to GitHub Pages with GitHub Actions."
+    },
+    "metric": {
+      "es": "Español e inglés en cada página",
+      "en": "Spanish and English on every page"
+    },
+    "tech": "Astro · TypeScript · GitHub Actions"
+  },
+  {
     "slug": "siem",
     "category": "infra",
     "tags": [
@@ -70,25 +94,26 @@ export const EXTRA_CASES = [
   {
     "slug": "university",
     "href": "/projects/university/",
-    "category": "custom",
+    "category": "automation",
     "tags": [
-      "Web Dev",
+      "n8n",
+      "AI",
       "Education"
     ],
-    "icon": "doc",
+    "icon": "spark",
     "title": {
-      "es": "Sistema de Gestión de Cursos",
-      "en": "Course Management System"
+      "es": "Limpieza de calificaciones y relación de alumnos (n8n + IA)",
+      "en": "Grade Cleanup & Student Matching (n8n + AI)"
     },
     "desc": {
-      "es": "Aplicación web full-stack que redujo el registro de cursos de horas a minutos y ahorró a los profesores más de 5 horas semanales en seguimiento de calificaciones y comunicación con estudiantes.",
-      "en": "Full-stack web app that cut course registration from hours to minutes and saved professors 5+ hours per week on grade tracking and student communication."
+      "es": "Flujo en n8n que limpia y deduplica un Excel de calificaciones, lo relaciona con la lista de alumnos usando IA para nombres mal escritos y genera un Excel nuevo con las calificaciones actualizadas.",
+      "en": "n8n workflow that cleans and deduplicates a grades Excel file, matches it to the student roster using AI for misspelled names, and produces a new Excel file with the updated grades."
     },
     "metric": {
-      "es": "5+ h/semana por profesor",
-      "en": "5+ h/week per professor"
+      "es": "Nombres mal escritos relacionados con IA",
+      "en": "Misspelled names matched with AI"
     },
-    "tech": "JavaScript · Node.js · SQL"
+    "tech": "n8n · AI · Excel · Google Sheets"
   },
   {
     "slug": "cvp",
