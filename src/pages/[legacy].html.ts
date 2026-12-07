@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ props, site }) => {
 <head>
 <meta charset="utf-8">
 <title>Otomate Labs</title>
+<link rel="icon" type="image/png" href="/Logo.png">
 <link rel="canonical" href="${to}">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=${to}">

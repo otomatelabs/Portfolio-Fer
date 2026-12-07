@@ -10,6 +10,6 @@ export const LEGACY_TITLES: Record<string, { es: string; en: string }> = {
   'proposals': { es: 'Generación automatizada de propuestas para clientes', en: 'Automated Client Proposal Generation' },
   'rental-ai': { es: 'Agente de IA para operaciones de rentas de corta estancia', en: 'AI Agent for Short-Term Rental Operations' },
   'social': { es: 'Tablero comunitario de datos', en: 'Community Data Dashboard' },
-  'university': { es: 'Sistema de gestión de cursos', en: 'Course Management System' },
+  'university': { es: 'Limpieza de calificaciones y relación de alumnos con n8n e IA', en: 'Grade Cleanup & Student Matching with n8n and AI' },
   'valedor': { es: 'Sistema de gestión CRM para ONG', en: 'CRM Management System for an NGO' },
 };
