@@ -134,8 +134,7 @@ export const EXTRA_CASES = [
       "es": "Más de 200 pruebas",
       "en": "200+ automated tests"
     },
-    "tech": "Python · FastAPI · SQLite",
-    "href": "https://github.com/Rimuru022/doorflex-inventory"
+    "tech": "Python · FastAPI · SQLite"
   },
   {
     "slug": "facturas",
